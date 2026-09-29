@@ -1,0 +1,9 @@
+{
+  "id": "32c69d92-f8fb-4b5b-b4b8-0c638940ccaa",
+  "template": "empty",
+  "modules": {
+    "Further.DbRivet": {
+      "path": "Further.DbRivet.abpmdl"
+    }
+  }
+}

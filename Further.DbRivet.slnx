@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+  </Configurations>
+  <Project Path="Further.DbRivet/Further.DbRivet.csproj" />
+  <Project Path="Further.DbRivet.Contracts/Further.DbRivet.Contracts.csproj" />
+  <Project Path="Further.DbRivet.Tests/Further.DbRivet.Tests.csproj" />
+</Solution>

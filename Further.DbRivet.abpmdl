@@ -1,0 +1,13 @@
+﻿{
+  "packages": {
+    "Further.DbRivet": {
+      "path": "Further.DbRivet/Further.DbRivet.abppkg"
+    },
+    "Further.DbRivet.Tests": {
+      "path": "Further.DbRivet.Tests/Further.DbRivet.Tests.abppkg"
+    },
+    "Further.DbRivet.Contracts": {
+      "path": "Further.DbRivet.Contracts/Further.DbRivet.Contracts.abppkg"
+    }
+  }
+}
