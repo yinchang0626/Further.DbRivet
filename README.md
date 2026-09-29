@@ -4,6 +4,19 @@ Database capabilities outside ORM. This is an ABP standard module, not a DDD
 module: no entities, repositories, EF Core integration, application services or
 HTTP API. Localization is provided by Contracts in English and Traditional Chinese.
 
+## Install
+
+Requires .NET 10. Consumers use `Further.DbRivet.Contracts`; hosts additionally
+use `Further.DbRivet`. Both packages are published to NuGet.org and GitHub Packages.
+Prefer NuGet.org for downloads without authentication.
+
+```shell
+dotnet add package Further.DbRivet --source https://api.nuget.org/v3/index.json
+```
+
+This project is MIT licensed. See [release instructions](docs/releasing.md) for
+versioning, registry setup and source-submodule alignment.
+
 ## Transaction Locks
 
 Consumers reference `Further.DbRivet.Contracts` and depend on
@@ -41,14 +54,12 @@ behavior. A non-blocking `pg_try_advisory_xact_lock` probe preserves PostgreSQL'
 reentrant behavior, which the package otherwise rejects. No ownership cache is
 maintained in memory.
 
-## WG Integration
+## Host Integration
 
-`CaseApplyScopeLock` in WG is only the adapter: it checks the current tenant,
-transactional UOW, pending occupancy changes and ReadCommitted isolation, then
-passes the current EF transaction and serialized case scope to `ITransactionLock`.
-The module itself does not reference CaseApply, tenants, organizations or EF Core.
-Both HttpApi.Host and DbMigrator load the implementation; WG EF references only
-Contracts.
+The host adapter checks its business scope and unit of work, then passes the
+active transaction and serialized resource name to `ITransactionLock`. The module
+does not reference business entities, tenants, organizations or EF Core. Hosts
+load the implementation; consumers can reference only Contracts.
 
 This module does not register or replace `IDistributedLockProvider` or
 `IAbpDistributedLock`. ABP's existing Redis distributed locks remain independent.
@@ -56,7 +67,7 @@ This module does not register or replace `IDistributedLockProvider` or
 ## Verification
 
 ```powershell
-dotnet test projects/Further.DbRivet/Further.DbRivet.slnx -c Release
+dotnet test Further.DbRivet.slnx -c Release
 ```
 
 The PostgreSQL tests default to Docker and use a disposable PostgreSQL container.
