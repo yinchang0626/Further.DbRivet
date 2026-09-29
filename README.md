@@ -59,7 +59,10 @@ This module does not register or replace `IDistributedLockProvider` or
 dotnet test projects/Further.DbRivet/Further.DbRivet.slnx -c Release
 ```
 
-The PostgreSQL tests require Docker and use a disposable PostgreSQL container.
+The PostgreSQL tests default to Docker and use a disposable PostgreSQL container.
+CI supplies a workflow-local PostgreSQL service through `DBRIVET_TEST_POSTGRES`
+(an Npgsql connection string), without exposing the host Docker socket. For this
+mode, use a dedicated test database; the fixture does not own or remove it.
 They cover transaction completion, reentrancy, independent names, savepoint
 rollback, timeout, cancellation and legacy lock-key compatibility. No development
 database is used.

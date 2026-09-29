@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Further.DbRivet.Tests;
 
-[Trait("Category", "RequiresDocker")]
+[Trait("Category", "PostgreSql")]
 public class PostgreSqlTransactionLockTests(PostgreSqlLockFixture fixture)
     : DbRivetIntegrationTestBase, IClassFixture<PostgreSqlLockFixture>
 {
@@ -198,16 +198,28 @@ public class PostgreSqlTransactionLockTests(PostgreSqlLockFixture fixture)
 
 public sealed class PostgreSqlLockFixture : IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:18-alpine")
-        .WithDatabase("dbrivet_tests")
-        .Build();
+    private readonly string? _connectionString = Environment.GetEnvironmentVariable("DBRIVET_TEST_POSTGRES");
+    private readonly PostgreSqlContainer? _postgres;
 
-    public Task InitializeAsync() => _postgres.StartAsync();
-    public Task DisposeAsync() => _postgres.DisposeAsync().AsTask();
+    public PostgreSqlLockFixture()
+    {
+        if (string.IsNullOrWhiteSpace(_connectionString))
+            _postgres = new PostgreSqlBuilder("postgres:18-alpine")
+                .WithDatabase("dbrivet_tests")
+                .Build();
+    }
+
+    public async Task InitializeAsync()
+    {
+        if (_postgres != null) await _postgres.StartAsync();
+        await using var connection = await OpenAsync();
+    }
+
+    public Task DisposeAsync() => _postgres?.DisposeAsync().AsTask() ?? Task.CompletedTask;
 
     public async Task<NpgsqlConnection> OpenAsync()
     {
-        var connection = new NpgsqlConnection(_postgres.GetConnectionString());
+        var connection = new NpgsqlConnection(_postgres?.GetConnectionString() ?? _connectionString);
         try
         {
             await connection.OpenAsync();
