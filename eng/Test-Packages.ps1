@@ -27,6 +27,9 @@ $hashes = foreach ($id in $ids) {
         if ($archive.Entries.FullName -match '(^|/)(\.github|TestResults|eng)/|Tests\.dll$') {
             throw "Unexpected development files in $id"
         }
+        foreach ($framework in 'net10.0', 'net11.0') {
+            if (-not $archive.GetEntry("lib/$framework/$id.dll")) { throw "Missing $framework library: $id" }
+        }
         if ($id -eq 'Further.DbRivet') {
             $dependency = $metadata.dependencies.group.dependency | Where-Object id -EQ 'Further.DbRivet.Contracts'
             if (-not $dependency -or $dependency.version.Trim('[', ']') -ne $Version) {
