@@ -42,6 +42,8 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           global-json-file: global.json
+          # The SDK comes from global.json; .NET 10 is needed to run the net10.0 tests.
+          dotnet-version: '10.0.x'
       - name: Validate version and tag
         id: version
         shell: pwsh

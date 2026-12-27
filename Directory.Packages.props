@@ -16,4 +16,11 @@
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.4" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageVersion Update="Microsoft.Extensions.FileProviders.Embedded" Version="11.0.1" />
+    <PackageVersion Update="Volo.Abp.Core" Version="11.0.1" />
+    <PackageVersion Update="Volo.Abp.Localization" Version="11.0.1" />
+    <PackageVersion Update="Volo.Abp.TestBase" Version="11.0.1" />
+    <PackageVersion Update="Volo.Abp.VirtualFileSystem" Version="11.0.1" />
+  </ItemGroup>
 </Project>

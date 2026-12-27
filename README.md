@@ -6,7 +6,7 @@ HTTP API. Localization is provided by Contracts in English and Traditional Chine
 
 ## Install
 
-Requires .NET 10. Consumers use `Further.DbRivet.Contracts`; hosts additionally
+Requires .NET 10 or .NET 11. Consumers use `Further.DbRivet.Contracts`; hosts additionally
 use `Further.DbRivet`. Both packages are published to NuGet.org and GitHub Packages.
 Prefer NuGet.org for downloads without authentication.
 
